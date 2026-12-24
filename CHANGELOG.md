@@ -6,6 +6,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Security
+
+- Fixes from a security review (#3). **Config:** an IPv6 scope id such as `::1%$(id)` passed validation and reached the screen and the commands the readiness check prints for you to paste; scope ids are now limited to plain characters, those commands quote their target, and `[ssh] hosts` with a non-text entry is a config error. **Windows:** `ping` and `ssh` could be run from the current directory (a downloaded folder holding `ssh.exe`); programs are now found only in the PATH folders, and a missing one fails closed. **Hostile node:** valid JSON could crash the screens (a guest `node` that is not text, `uptime: 1e999`, a list-valued HA `sid` that blanked the cluster view); entries are now normalised to text and finite numbers, replies over 8 MB or nested too deeply are skipped. **Auto-loaded config:** `./pvewatch.toml` is still read, but the path is now printed to stderr each run, because it chooses which hosts you log in to. **DNS check:** only the resolver asked may answer, and the query id is random from `secrets`. 29 new tests (176 in the suite).
+
 ### Fixed
 
 - Windows CI (#1): three tests read the tool's UTF-8 output with the Windows default encoding. The tool was unaffected.

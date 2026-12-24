@@ -25,8 +25,9 @@ import ipaddress
 import json
 import math
 import os
-import random
 import re
+import secrets
+import shlex
 import shutil
 import signal
 import socket
@@ -102,14 +103,19 @@ web = 8006
 """
 
 
+SCOPE_OK = re.compile(r"[A-Za-z0-9_.-]{1,32}")
+
+
 def host_ok(v) -> bool:
+    """An IP address (an IPv6 one may carry a plain %scope) or a plain host name."""
     if not isinstance(v, str) or not v:
         return False
+    addr, sep, scope = v.partition("%")
     try:
-        ipaddress.ip_address(v)
-        return True
+        ip = ipaddress.ip_address(addr)
     except ValueError:
-        return bool(NAME_OK.fullmatch(v)) and not v.endswith((".", "-"))
+        return not sep and bool(NAME_OK.fullmatch(v)) and not v.endswith((".", "-"))
+    return not sep or (ip.version == 6 and bool(SCOPE_OK.fullmatch(scope)))
 
 
 def load_config(path: str) -> dict:
@@ -133,7 +139,7 @@ def load_config(path: str) -> dict:
     if not all(isinstance(x, dict) for x in (ssh, dns, ports)):
         raise ValueError("[ssh], [dns] and [ports] must be tables")
     hosts = ssh.get("hosts", list(nodes)[:2])
-    if not isinstance(hosts, list) or not hosts or any(h not in nodes for h in hosts):
+    if not isinstance(hosts, list) or not hosts or any(not isinstance(h, str) or h not in nodes for h in hosts):
         raise ValueError("[ssh] hosts must be a non-empty list of names from [nodes]")
     if ssh.get("by", "address") not in ("address", "name"):
         raise ValueError('[ssh] by must be "address" or "name"')
@@ -327,12 +333,27 @@ def tcp_ms(ip, port):
     return (time.perf_counter() - t0) * 1000
 
 
+def exe(name: str) -> str:
+    """Path of a program to run. On Windows the current directory is searched first by default, so a
+    downloaded folder holding ping.exe or ssh.exe would run it: look only in the PATH folders instead,
+    and fail (FileNotFoundError, which every caller treats as 'not available') rather than fall back."""
+    if not WINDOWS:
+        return name
+    here = os.path.normcase(os.path.abspath(os.getcwd()))
+    keep = [d for d in os.environ.get("PATH", "").split(os.pathsep)
+            if d and os.path.normcase(os.path.abspath(d)) != here]
+    found = shutil.which(name, path=os.pathsep.join(keep))
+    if found is None:
+        raise FileNotFoundError(name)
+    return found
+
+
 def ping_cmd(ip) -> list[str]:
     if WINDOWS:
-        return ["ping", "-n", "1", "-w", "1000", ip]
+        return [exe("ping"), "-n", "1", "-w", "1000", ip]
     if sys.platform == "darwin":
-        return ["ping", "-c", "1", "-W", "1000", ip]  # macOS counts the wait in milliseconds
-    return ["ping", "-c", "1", "-W", "1", ip]
+        return [exe("ping"), "-c", "1", "-W", "1000", ip]  # macOS counts the wait in milliseconds
+    return [exe("ping"), "-c", "1", "-W", "1", ip]
 
 
 def ping_ms(ip):
@@ -354,7 +375,7 @@ def dns_query(name: str) -> bytes | None:
         q = b"".join(bytes([len(x)]) + x.encode("ascii") for x in labels) + b"\x00"
     except UnicodeEncodeError:
         return None
-    return struct.pack(">HHHHHH", random.getrandbits(16), 0x0100, 1, 0, 0, 0) + q + struct.pack(">HH", 1, 1)
+    return struct.pack(">HHHHHH", secrets.randbits(16), 0x0100, 1, 0, 0, 0) + q + struct.pack(">HH", 1, 1)
 
 
 def dns_answers(query: bytes, reply: bytes) -> bool:
@@ -374,7 +395,8 @@ def resolves(resolver) -> bool:
         family, _, _, _, addr = socket.getaddrinfo(resolver, 53, type=socket.SOCK_DGRAM)[0]
         with socket.socket(family, socket.SOCK_DGRAM) as sock:
             sock.settimeout(1.5)
-            sock.sendto(query, addr)
+            sock.connect(addr)  # only the resolver we asked may answer
+            sock.send(query)
             return dns_answers(query, sock.recv(4096))
     except OSError:
         return False
@@ -397,7 +419,7 @@ def master_up(host) -> bool:
     if not USE_MASTERS:
         return False
     try:
-        return subprocess.run(["ssh", "-S", socket_path(host), "-O", "check", "--", ssh_target(host)],
+        return subprocess.run([exe("ssh"), "-S", socket_path(host), "-O", "check", "--", ssh_target(host)],
                               capture_output=True, check=False, timeout=10).returncode == 0
     except (OSError, subprocess.TimeoutExpired):
         return False
@@ -426,8 +448,11 @@ def open_masters(hosts) -> list[str]:
         if master_up(h):
             continue
         print(f"Opening a session to {h} (passphrase and touch)...")
-        subprocess.run(["ssh", "-fN", "-o", "ControlMaster=yes", "-o", f"ControlPath={socket_path(h)}",
-                        "-o", "ControlPersist=4h", "--", ssh_target(h)], check=False)
+        try:
+            subprocess.run([exe("ssh"), "-fN", "-o", "ControlMaster=yes", "-o", f"ControlPath={socket_path(h)}",
+                            "-o", "ControlPersist=4h", "--", ssh_target(h)], check=False)
+        except OSError as exc:
+            print(f"cannot run ssh: {exc}", file=sys.stderr)
         if not master_up(h):
             failed.append(h)
             print(f"No session to {h}: the cluster view will use the other one, or be unavailable.",
@@ -440,7 +465,7 @@ def close_masters(hosts) -> None:
         return
     for h in hosts:
         try:
-            subprocess.run(["ssh", "-S", socket_path(h), "-O", "exit", "--", ssh_target(h)],
+            subprocess.run([exe("ssh"), "-S", socket_path(h), "-O", "exit", "--", ssh_target(h)],
                            capture_output=True, check=False, timeout=10)
         except (OSError, subprocess.TimeoutExpired):
             pass
@@ -461,7 +486,18 @@ def scrub(obj):
 
 
 def num(v) -> float:
-    return float(v) if isinstance(v, (int, float)) and not isinstance(v, bool) else 0.0
+    ok = isinstance(v, (int, float)) and not isinstance(v, bool) and math.isfinite(v)
+    return float(v) if ok else 0.0
+
+
+def text(v) -> str:
+    return v if isinstance(v, str) else ""
+
+
+def scalars(e: dict) -> dict:
+    """An HA entry with every nested or odd value blanked, so the screens only see text and numbers."""
+    return {k: (v if v is None or isinstance(v, (str, int, float, bool)) else "") for k, v in e.items()
+            if isinstance(k, str)}
 
 
 def counter(v):
@@ -479,27 +515,33 @@ def normalise(res, ha):
         if not isinstance(r, dict):
             continue
         if r.get("type") == "node" and isinstance(r.get("node"), str):
-            out.append({**r, **{k: num(r.get(k)) for k in ("cpu", "mem", "maxmem", "uptime")}})
-        elif r.get("type") in ("qemu", "lxc") and isinstance(r.get("vmid"), int):
-            out.append({**r, **{k: num(r.get(k)) for k in ("cpu", "mem", "maxmem")},
+            out.append({**r, "status": text(r.get("status")),
+                        **{k: num(r.get(k)) for k in ("cpu", "mem", "maxmem", "uptime")}})
+        elif (r.get("type") in ("qemu", "lxc") and isinstance(r.get("vmid"), int)
+              and not isinstance(r.get("vmid"), bool) and isinstance(r.get("node"), str)):
+            out.append({**r, "name": text(r.get("name")), "status": text(r.get("status")),
+                        **{k: num(r.get(k)) for k in ("cpu", "mem", "maxmem")},
                         **{k: counter(r.get(k)) for k in ("netin", "netout")}})
-    return out, [e for e in ha if isinstance(e, dict)]
+    return out, [scalars(e) for e in ha if isinstance(e, dict)]
+
+
+MAX_REPLY = 8 * 1024 * 1024  # a real answer is well under 1 MB; the read itself is not capped, only what we parse
 
 
 def poll_cluster(hosts):
     """(answering host, resources, ha) from the first session that answers, else None."""
     for h in hosts:
         try:
-            cmd = ["ssh"] + (["-S", socket_path(h), "-o", "ControlMaster=no"] if USE_MASTERS else []) + [
+            cmd = [exe("ssh")] + (["-S", socket_path(h), "-o", "ControlMaster=no"] if USE_MASTERS else []) + [
                 "-o", "BatchMode=yes", "-o", "ConnectTimeout=3", "--", ssh_target(h), REMOTE]
             p = subprocess.run(cmd, capture_output=True, text=True, timeout=12, check=False)
-            if p.returncode != 0 or "@@SPLIT@@" not in p.stdout:
+            if p.returncode != 0 or "@@SPLIT@@" not in p.stdout or len(p.stdout) > MAX_REPLY:
                 continue
             a, b = p.stdout.split("@@SPLIT@@")
             parts = normalise(scrub(json.loads(a)), scrub(json.loads(b)))
             if parts is not None:
                 return h, parts[0], parts[1]
-        except (OSError, subprocess.TimeoutExpired, ValueError):
+        except (OSError, subprocess.TimeoutExpired, ValueError, RecursionError):
             continue
     return None
 
@@ -1067,9 +1109,9 @@ def readiness(node: str, snap) -> tuple[str, list[tuple[str, str]], list[str]]:
     other = others[0] if others else node
     cmds = []
     if ha_here and not maint:
-        cmds.append(f"ssh {ssh_target(other)} 'ha-manager crm-command node-maintenance enable {node}'")
-    cmds += [f"ssh {ssh_target(node)} reboot",
-             f"# afterwards: ssh {ssh_target(other)} 'ha-manager crm-command node-maintenance disable {node}'"]
+        cmds.append(f"ssh {shlex.quote(ssh_target(other))} 'ha-manager crm-command node-maintenance enable {node}'")
+    later = f"# afterwards: ssh {shlex.quote(ssh_target(other))} 'ha-manager crm-command node-maintenance disable {node}'"
+    cmds += [f"ssh {shlex.quote(ssh_target(node))} reboot", later]
     verdict = "NOT READY" if blocked else ("DRAIN FIRST" if ha_here and not maint else "READY")
     return verdict, items, cmds
 
@@ -1296,7 +1338,12 @@ def die_cleanly(signum, _frame) -> None:
 
 def check_tools(need_ssh: bool) -> None:
     for tool in ("ping",) + (("ssh",) if need_ssh else ()):
-        if shutil.which(tool) is None:
+        try:
+            exe(tool)
+            found = shutil.which(tool) is not None
+        except FileNotFoundError:
+            found = False
+        if not found:
             print(f"warning: `{tool}` not found, so its checks will show as down", file=sys.stderr)
 
 
@@ -1326,6 +1373,8 @@ def main() -> None:
         if hasattr(stream, "reconfigure"):
             stream.reconfigure(encoding="utf-8", errors="replace")
     enable_ansi()
+    if not args.demo and not args.config:  # an auto-found config picks the hosts we log in to: say which one
+        print(f"using config {os.path.abspath(path)!a}", file=sys.stderr)
     want_cluster = not args.no_cluster
     use_ssh = want_cluster and not args.demo
     source = DemoSource() if args.demo else RealSource(want_cluster)
