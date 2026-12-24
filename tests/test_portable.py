@@ -32,7 +32,7 @@ web = 8443
 
 def cfg_file(tmp_path, text):
     f = tmp_path / "pvewatch.toml"
-    f.write_text(text)
+    f.write_text(text, encoding="utf-8")
     return str(f)
 
 
@@ -40,7 +40,7 @@ def cfg_file(tmp_path, text):
 def test_example_config_loads_and_is_what_init_prints(tmp_path):
     cfg = pvewatch.load_config(cfg_file(tmp_path, pvewatch.EXAMPLE_CONFIG))
     assert list(cfg["nodes"]) == ["pve1", "pve2", "pve3"]
-    out = subprocess.run([sys.executable, "-I", str(SCRIPT), "--init"], capture_output=True, text=True, check=True)
+    out = subprocess.run([sys.executable, "-I", str(SCRIPT), "--init"], capture_output=True, encoding="utf-8", check=True)
     assert out.stdout == pvewatch.EXAMPLE_CONFIG
 
 
@@ -125,7 +125,7 @@ def test_find_config_order(tmp_path, monkeypatch):
 
 @pytest.mark.skipif(sys.platform == "win32", reason="Python needs SYSTEMROOT in the environment")
 def test_main_without_a_config_says_how_to_make_one(tmp_path):
-    out = subprocess.run([sys.executable, "-I", str(SCRIPT), "--once"], capture_output=True, text=True,
+    out = subprocess.run([sys.executable, "-I", str(SCRIPT), "--once"], capture_output=True, encoding="utf-8",
                          check=False, cwd=tmp_path, env={"PATH": "", "HOME": str(tmp_path), "XDG_CONFIG_HOME": str(tmp_path),
                                             "APPDATA": str(tmp_path)})
     assert out.returncode != 0 and "--init" in out.stderr and "--demo" in out.stderr
@@ -133,7 +133,7 @@ def test_main_without_a_config_says_how_to_make_one(tmp_path):
 
 def test_main_with_a_bad_config_exits_cleanly(tmp_path):
     f = cfg_file(tmp_path, "[nodes]\n")
-    out = subprocess.run([sys.executable, "-I", str(SCRIPT), "--once", "--config", f], capture_output=True, text=True,
+    out = subprocess.run([sys.executable, "-I", str(SCRIPT), "--once", "--config", f], capture_output=True, encoding="utf-8",
                          check=False)
     assert out.returncode != 0 and "config error" in out.stderr and "Traceback" not in out.stderr
 
@@ -323,7 +323,7 @@ def test_unix_only_modules_are_imported_only_off_windows():
     """A Windows interpreter has no termios or tty: no unconditional top-level import may need them."""
     import ast
 
-    tree = ast.parse(SCRIPT.read_text())
+    tree = ast.parse(SCRIPT.read_text(encoding="utf-8"))
     top = {a.name for n in tree.body if isinstance(n, ast.Import) for a in n.names}
     assert not top & {"termios", "tty", "select", "msvcrt"}
     guarded = next(n for n in tree.body if isinstance(n, ast.If) and getattr(n.test, "id", "") == "WINDOWS")
