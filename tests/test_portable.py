@@ -175,6 +175,7 @@ def test_without_controlmaster_each_poll_logs_in_alone(monkeypatch):
 def test_ping_command_per_platform(monkeypatch, plat, expect):
     monkeypatch.setattr(pvewatch.sys, "platform", plat)
     monkeypatch.setattr(pvewatch, "WINDOWS", plat == "win32")
+    monkeypatch.setattr(pvewatch, "exe", lambda name: name)  # the lookup has its own tests below
     assert pvewatch.ping_cmd("10.0.0.1") == expect
 
 
@@ -339,3 +340,159 @@ def test_output_survives_a_console_that_is_not_utf8():
     r = subprocess.run([sys.executable, str(SCRIPT), "--demo", "--once"], capture_output=True, env=env,
                        timeout=30, check=False)
     assert r.returncode == 0 and b"Traceback" not in r.stderr and b"THROUGHPUT" in r.stdout
+
+
+# ---------- security review fixes (#3) ----------
+@pytest.mark.parametrize("bad", ["::1%$(id)", "::1%;touch x", "::1%x\x1b[2J", "::1% x", "::1%", "192.168.1.1%eth0",
+                                 "host%eth0", "::1%" + "a" * 33, "::1%a%b"])
+def test_scope_ids_are_plain_or_refused(bad):
+    assert pvewatch.host_ok(bad) is False
+
+
+@pytest.mark.parametrize("good", ["::1", "fe80::1%eth0", "fe80::1%12", "192.168.1.1", "nas.example.com", "pve1"])
+def test_good_hosts_still_pass(good):
+    assert pvewatch.host_ok(good) is True
+
+
+def test_a_hostile_config_scope_id_is_refused(tmp_path):
+    text = '[nodes]\na = "::1%$(touch pwned)"\n'
+    with pytest.raises(ValueError, match="plain name"):
+        pvewatch.load_config(cfg_file(tmp_path, text))
+
+
+def test_ssh_hosts_with_a_non_string_is_a_config_error_not_a_crash(tmp_path):
+    with pytest.raises(ValueError, match="names from"):
+        pvewatch.load_config(cfg_file(tmp_path, '[nodes]\na = "10.0.0.1"\n[ssh]\nhosts = [[1]]'))
+
+
+def test_printed_commands_quote_the_target(monkeypatch):
+    monkeypatch.setitem(pvewatch.NODES, "pve3", "fe80::1%eth0")
+    _, _, cmds = pvewatch.readiness("pve3", snap_at_demo())
+    assert all("$(" not in c and ";" not in c for c in cmds)
+    monkeypatch.setattr(pvewatch, "SSH_USER", "a b")  # cannot happen via the config, but the quoting must hold
+    _, _, cmds = pvewatch.readiness("pve3", snap_at_demo())
+    assert any("'a b@fe80::1%eth0'" in c for c in cmds)
+
+
+def snap_at_demo(e=1):
+    src = pvewatch.DemoSource()
+    src._e = lambda: e
+    flags, res, lat = src.net(None)
+    return {"flags": flags, "resolvers": res, "lat": lat, "cluster": src.cluster(), "sessions": {}, "at": 0.0}
+
+
+HOSTILE = [
+    {"type": "qemu", "vmid": 1, "node": "pve1", "name": "ok", "status": "running"},
+    {"type": "qemu", "vmid": 2, "node": 5, "name": "numeric-node", "status": "running"},
+    {"type": "lxc", "vmid": 3, "node": {}, "name": ["x"], "status": 7},
+    {"type": "lxc", "vmid": True, "node": "pve1"},
+    {"type": "qemu", "vmid": 4, "node": "pve1"},  # no name at all
+    {"type": "node", "node": "pve1", "status": None, "uptime": 1e999, "cpu": float("nan")},
+]
+
+
+def test_hostile_json_cannot_crash_the_screens(monkeypatch):
+    monkeypatch.setenv("NO_COLOR", "1")
+    out, ha = pvewatch.normalise(HOSTILE, [{"type": "service", "sid": ["x"], "node": {}, "state": [1]},
+                                           {"type": "lrm", "node": "pve1", "status": {"a": 1}}, "junk"])
+    assert [g["vmid"] for g in out if g["type"] != "node"] == [1, 4]  # a guest whose node is not text is dropped
+    assert all(isinstance(g["name"], str) for g in out if g["type"] != "node")
+    assert all(all(isinstance(v, (str, int, float, bool, type(None))) for v in e.values()) for e in ha)
+    cluster = ("pve1", out, ha)
+    assert pvewatch.ha_services(ha) == {}
+    node = next(r for r in out if r["type"] == "node")
+    assert node["uptime"] == 0.0 and node["cpu"] == 0.0 and node["status"] == ""
+    snap = {"flags": {"pve1": (True, True, True)}, "resolvers": {}, "lat": {"pve1": (1.0, 1.0, 1.0)},
+            "cluster": cluster, "sessions": {}, "at": 0.0, "rates": {}}
+    p = pvewatch.Poller(pvewatch.RealSource(False), 5, True)
+    p.snap = snap
+    assert pvewatch.live_lines(p, 0.0, 100, False, 100, plain=True)
+    assert pvewatch.host_lines(p, "pve1", 0.0, 60, 100, True)
+    assert pvewatch.readiness("pve1", snap)[0] in ("READY", "NOT READY", "DRAIN FIRST")
+
+
+@pytest.mark.parametrize("v", [float("inf"), float("-inf"), float("nan"), 1e999])
+def test_num_is_always_finite(v):
+    assert pvewatch.num(v) == 0.0
+
+
+def test_an_oversized_or_deeply_nested_reply_is_skipped_not_crashed(monkeypatch):
+    big = "[" + "0," * 10 + "0]\n@@SPLIT@@\n[]" + " " * (pvewatch.MAX_REPLY + 1)
+    deep = "[" * 100000 + "]" * 100000 + "\n@@SPLIT@@\n[]"
+    for payload in (big, deep):
+        monkeypatch.setattr(pvewatch.subprocess, "run",
+                            lambda cmd, payload=payload, **kw: subprocess.CompletedProcess(cmd, 0, payload, ""))
+        assert pvewatch.poll_cluster(["pve1"]) is None
+
+
+# ---------- Windows: never run a program from the current directory ----------
+def fake_program(folder, name):
+    """An executable file the way this OS names one (Windows finds programs by extension)."""
+    path = folder / (name + ".exe" if sys.platform == "win32" else name)
+    path.write_text("#!/bin/sh\n")
+    path.chmod(0o755)
+    return path
+
+
+def test_windows_lookup_skips_the_current_directory(monkeypatch, tmp_path):
+    import os
+    here, safe = tmp_path / "here", tmp_path / "safe"
+    here.mkdir()
+    safe.mkdir()
+    fake_program(here, "ping")
+    wanted = fake_program(safe, "ping")
+    monkeypatch.setattr(pvewatch, "WINDOWS", True)
+    monkeypatch.chdir(here)
+    monkeypatch.setenv("PATH", os.pathsep.join(["", ".", str(here), str(safe)]))
+    assert os.path.normcase(pvewatch.exe("ping")) == os.path.normcase(str(wanted))
+
+
+def test_windows_lookup_fails_closed_instead_of_using_the_current_directory(monkeypatch, tmp_path):
+    import os
+    fake_program(tmp_path, "ssh")
+    monkeypatch.setattr(pvewatch, "WINDOWS", True)
+    monkeypatch.chdir(tmp_path)
+    monkeypatch.setenv("PATH", os.pathsep.join(["", ".", str(tmp_path)]))
+    with pytest.raises(FileNotFoundError):
+        pvewatch.exe("ssh")
+    assert pvewatch.ping_ms("10.0.0.1") is None  # no ping on the PATH: no reply, not a crash or a local exe
+    assert pvewatch.master_up("pve1") is False
+
+
+def test_exe_is_the_plain_name_off_windows(monkeypatch):
+    monkeypatch.setattr(pvewatch, "WINDOWS", False)
+    assert pvewatch.exe("ping") == "ping"
+
+
+# ---------- DNS: only the resolver we asked may answer ----------
+def test_a_reply_from_another_source_is_ignored(monkeypatch):
+    monkeypatch.setattr(pvewatch, "DNS_NAME", "a1.example.com")
+    resolver = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+    resolver.bind(("127.0.0.1", 0))
+    resolver.settimeout(3)
+    spoofer = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+    spoofer.bind(("127.0.0.1", 0))
+
+    def serve():
+        try:
+            data, addr = resolver.recvfrom(512)
+            spoofer.sendto(reply_for(data), addr)  # a good-looking answer, from the wrong port
+        except OSError:
+            pass
+
+    threading.Thread(target=serve, daemon=True).start()
+    real = socket.getaddrinfo
+    monkeypatch.setattr(pvewatch.socket, "getaddrinfo",
+                        lambda host, port, **kw: real(host, resolver.getsockname()[1], **kw))
+    try:
+        assert pvewatch.resolves("127.0.0.1") is False
+    finally:
+        resolver.close()
+        spoofer.close()
+
+
+def test_main_says_which_config_it_auto_loaded(tmp_path):
+    (tmp_path / "pvewatch.toml").write_text(pvewatch.EXAMPLE_CONFIG, encoding="utf-8")
+    out = subprocess.run([sys.executable, "-I", str(SCRIPT), "--once", "--no-cluster"], capture_output=True,
+                         encoding="utf-8", check=False, cwd=tmp_path, timeout=60)
+    assert "using config" in out.stderr and "pvewatch.toml" in out.stderr
