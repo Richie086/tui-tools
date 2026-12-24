@@ -266,12 +266,12 @@ def test_colour_is_off_without_a_terminal():
 # ---------- running the script ----------
 def run_script(*args: str) -> subprocess.CompletedProcess:
     return subprocess.run([sys.executable, "-I", str(SCRIPT), *args], stdin=subprocess.DEVNULL,
-                          capture_output=True, text=True, timeout=60, check=False)
+                          capture_output=True, encoding="utf-8", timeout=60, check=False)
 
 
 def test_no_terminal_refuses_before_opening_any_ssh_session(tmp_path):
     f = tmp_path / "pvewatch.toml"
-    f.write_text(pvewatch.EXAMPLE_CONFIG)
+    f.write_text(pvewatch.EXAMPLE_CONFIG, encoding="utf-8")
     r = run_script("--config", str(f))
     assert r.returncode != 0
     assert "interactive terminal needed" in r.stderr
@@ -498,6 +498,6 @@ def test_live_view_without_rates_shows_dashes_not_a_crash(monkeypatch):
 
 def test_demo_once_prints_real_rates_after_two_polls():
     out = subprocess.run([sys.executable, "-I", str(SCRIPT), "--demo", "--once"], capture_output=True,
-                         text=True, timeout=30, check=True, env={**os.environ, "NO_COLOR": "1"}).stdout
+                         encoding="utf-8", timeout=30, check=True, env={**os.environ, "NO_COLOR": "1"}).stdout
     row = next(ln for ln in out.splitlines() if "cluster total" in ln)
     assert "-" not in row.split("MB/s")[0].replace("cluster total", "")  # real numbers, not dashes
