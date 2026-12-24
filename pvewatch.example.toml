@@ -1,0 +1,21 @@
+# pvewatch.toml: which cluster to watch. Copy this file, then edit it.
+# Only plain addresses and names go here: no passwords, tokens or keys.
+name = "mycluster"                 # shown in the title bar
+
+[nodes]                            # node name = address, in the order you want them listed (1 to 9)
+pve1 = "192.168.1.11"
+pve2 = "192.168.1.12"
+pve3 = "192.168.1.13"
+
+[ssh]
+hosts = ["pve1", "pve2"]           # nodes to hold SSH sessions to; if one is rebooted the other keeps answering
+user = "root"                      # optional: the account that may run `pvesh get` on a node
+by = "address"                     # "address" connects to the node's address; "name" lets ~/.ssh/config resolve it
+
+[dns]                              # optional: resolvers to check, and the name to ask them for
+resolvers = ["192.168.1.53"]
+name = "pve1.example.com"
+
+[ports]                            # optional
+ssh = 22
+web = 8006

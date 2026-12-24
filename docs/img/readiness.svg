@@ -1,0 +1,203 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="868" height="434" viewBox="0 0 868 434" role="img" aria-label="Reboot readiness check for one node">
+<title>Reboot readiness check for one node</title>
+<rect width="100%" height="100%" rx="8" fill="#0d1117"/>
+<circle cx="18" cy="15" r="5" fill="#ff5f56"/><circle cx="36" cy="15" r="5" fill="#ffbd2e"/><circle cx="54" cy="15" r="5" fill="#27c93f"/>
+<g font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="14">
+<text x="14.0" y="54" fill="#ff2bd6" textLength="8.4" lengthAdjust="spacingAndGlyphs" font-weight="bold">╔</text>
+<text x="22.4" y="54" fill="#f135d8" textLength="8.4" lengthAdjust="spacingAndGlyphs" font-weight="bold">═</text>
+<text x="30.8" y="54" fill="#e340da" textLength="8.4" lengthAdjust="spacingAndGlyphs" font-weight="bold">═</text>
+<text x="39.2" y="54" fill="#d64adc" textLength="8.4" lengthAdjust="spacingAndGlyphs" font-weight="bold">═</text>
+<text x="47.6" y="54" fill="#c855de" textLength="8.4" lengthAdjust="spacingAndGlyphs" font-weight="bold">═</text>
+<text x="56.0" y="54" fill="#bb5fe0" textLength="8.4" lengthAdjust="spacingAndGlyphs" font-weight="bold">═</text>
+<text x="64.4" y="54" fill="#ad6ae3" textLength="8.4" lengthAdjust="spacingAndGlyphs" font-weight="bold">═</text>
+<text x="72.8" y="54" fill="#9f74e5" textLength="8.4" lengthAdjust="spacingAndGlyphs" font-weight="bold">═</text>
+<text x="81.2" y="54" fill="#927fe7" textLength="8.4" lengthAdjust="spacingAndGlyphs" font-weight="bold">═</text>
+<text x="89.6" y="54" fill="#8489e9" textLength="8.4" lengthAdjust="spacingAndGlyphs" font-weight="bold">═</text>
+<text x="98.0" y="54" fill="#7794eb" textLength="8.4" lengthAdjust="spacingAndGlyphs" font-weight="bold">═</text>
+<text x="106.4" y="54" fill="#699eee" textLength="8.4" lengthAdjust="spacingAndGlyphs" font-weight="bold">═</text>
+<text x="114.8" y="54" fill="#5ba9f0" textLength="8.4" lengthAdjust="spacingAndGlyphs" font-weight="bold">═</text>
+<text x="123.2" y="54" fill="#4eb3f2" textLength="8.4" lengthAdjust="spacingAndGlyphs" font-weight="bold">═</text>
+<text x="131.6" y="54" fill="#40bef4" textLength="8.4" lengthAdjust="spacingAndGlyphs" font-weight="bold">═</text>
+<text x="140.0" y="54" fill="#32c8f6" textLength="8.4" lengthAdjust="spacingAndGlyphs" font-weight="bold">═</text>
+<text x="148.4" y="54" fill="#25d3f8" textLength="8.4" lengthAdjust="spacingAndGlyphs" font-weight="bold">═</text>
+<text x="156.8" y="54" fill="#17ddfb" textLength="8.4" lengthAdjust="spacingAndGlyphs" font-weight="bold">═</text>
+<text x="165.2" y="54" fill="#0ae8fd" textLength="8.4" lengthAdjust="spacingAndGlyphs" font-weight="bold">═</text>
+<text x="173.6" y="54" fill="#03edfe" textLength="8.4" lengthAdjust="spacingAndGlyphs" font-weight="bold">═</text>
+<text x="182.0" y="54" fill="#10e2fc" textLength="8.4" lengthAdjust="spacingAndGlyphs" font-weight="bold">═</text>
+<text x="190.4" y="54" fill="#1ed8fa" textLength="8.4" lengthAdjust="spacingAndGlyphs" font-weight="bold">═</text>
+<text x="198.8" y="54" fill="#2ccdf7" textLength="8.4" lengthAdjust="spacingAndGlyphs" font-weight="bold">═</text>
+<text x="207.2" y="54" fill="#39c3f5" textLength="8.4" lengthAdjust="spacingAndGlyphs" font-weight="bold">═</text>
+<text x="215.6" y="54" fill="#47b8f3" textLength="8.4" lengthAdjust="spacingAndGlyphs" font-weight="bold">═</text>
+<text x="224.0" y="54" fill="#55aef1" textLength="8.4" lengthAdjust="spacingAndGlyphs" font-weight="bold">═</text>
+<text x="232.4" y="54" fill="#62a3ef" textLength="8.4" lengthAdjust="spacingAndGlyphs" font-weight="bold">═</text>
+<text x="240.8" y="54" fill="#7099ec" textLength="8.4" lengthAdjust="spacingAndGlyphs" font-weight="bold">═</text>
+<text x="249.2" y="54" fill="#7d8eea" textLength="8.4" lengthAdjust="spacingAndGlyphs" font-weight="bold">═</text>
+<text x="257.6" y="54" fill="#8b84e8" textLength="8.4" lengthAdjust="spacingAndGlyphs" font-weight="bold">═</text>
+<text x="266.0" y="54" fill="#9979e6" textLength="8.4" lengthAdjust="spacingAndGlyphs" font-weight="bold">╗</text>
+<text x="14.0" y="73" fill="#ff2bd6" textLength="8.4" lengthAdjust="spacingAndGlyphs" font-weight="bold">║</text>
+<text x="98.0" y="73" fill="#7794eb" textLength="8.4" lengthAdjust="spacingAndGlyphs" font-weight="bold">P</text>
+<text x="106.4" y="73" fill="#699eee" textLength="8.4" lengthAdjust="spacingAndGlyphs" font-weight="bold">V</text>
+<text x="114.8" y="73" fill="#5ba9f0" textLength="8.4" lengthAdjust="spacingAndGlyphs" font-weight="bold">E</text>
+<text x="131.6" y="73" fill="#40bef4" textLength="8.4" lengthAdjust="spacingAndGlyphs" font-weight="bold">/</text>
+<text x="140.0" y="73" fill="#32c8f6" textLength="8.4" lengthAdjust="spacingAndGlyphs" font-weight="bold">/</text>
+<text x="156.8" y="73" fill="#17ddfb" textLength="8.4" lengthAdjust="spacingAndGlyphs" font-weight="bold">W</text>
+<text x="165.2" y="73" fill="#0ae8fd" textLength="8.4" lengthAdjust="spacingAndGlyphs" font-weight="bold">A</text>
+<text x="173.6" y="73" fill="#03edfe" textLength="8.4" lengthAdjust="spacingAndGlyphs" font-weight="bold">T</text>
+<text x="182.0" y="73" fill="#10e2fc" textLength="8.4" lengthAdjust="spacingAndGlyphs" font-weight="bold">C</text>
+<text x="190.4" y="73" fill="#1ed8fa" textLength="8.4" lengthAdjust="spacingAndGlyphs" font-weight="bold">H</text>
+<text x="266.0" y="73" fill="#9979e6" textLength="8.4" lengthAdjust="spacingAndGlyphs" font-weight="bold">║</text>
+<text x="14.0" y="92" fill="#ff2bd6" textLength="8.4" lengthAdjust="spacingAndGlyphs" font-weight="bold">║</text>
+<text x="47.6" y="92" fill="#c855de" textLength="8.4" lengthAdjust="spacingAndGlyphs" font-weight="bold">r</text>
+<text x="56.0" y="92" fill="#bb5fe0" textLength="8.4" lengthAdjust="spacingAndGlyphs" font-weight="bold">e</text>
+<text x="64.4" y="92" fill="#ad6ae3" textLength="8.4" lengthAdjust="spacingAndGlyphs" font-weight="bold">b</text>
+<text x="72.8" y="92" fill="#9f74e5" textLength="8.4" lengthAdjust="spacingAndGlyphs" font-weight="bold">o</text>
+<text x="81.2" y="92" fill="#927fe7" textLength="8.4" lengthAdjust="spacingAndGlyphs" font-weight="bold">o</text>
+<text x="89.6" y="92" fill="#8489e9" textLength="8.4" lengthAdjust="spacingAndGlyphs" font-weight="bold">t</text>
+<text x="106.4" y="92" fill="#699eee" textLength="8.4" lengthAdjust="spacingAndGlyphs" font-weight="bold">r</text>
+<text x="114.8" y="92" fill="#5ba9f0" textLength="8.4" lengthAdjust="spacingAndGlyphs" font-weight="bold">e</text>
+<text x="123.2" y="92" fill="#4eb3f2" textLength="8.4" lengthAdjust="spacingAndGlyphs" font-weight="bold">a</text>
+<text x="131.6" y="92" fill="#40bef4" textLength="8.4" lengthAdjust="spacingAndGlyphs" font-weight="bold">d</text>
+<text x="140.0" y="92" fill="#32c8f6" textLength="8.4" lengthAdjust="spacingAndGlyphs" font-weight="bold">i</text>
+<text x="148.4" y="92" fill="#25d3f8" textLength="8.4" lengthAdjust="spacingAndGlyphs" font-weight="bold">n</text>
+<text x="156.8" y="92" fill="#17ddfb" textLength="8.4" lengthAdjust="spacingAndGlyphs" font-weight="bold">e</text>
+<text x="165.2" y="92" fill="#0ae8fd" textLength="8.4" lengthAdjust="spacingAndGlyphs" font-weight="bold">s</text>
+<text x="173.6" y="92" fill="#03edfe" textLength="8.4" lengthAdjust="spacingAndGlyphs" font-weight="bold">s</text>
+<text x="190.4" y="92" fill="#1ed8fa" textLength="8.4" lengthAdjust="spacingAndGlyphs" font-weight="bold">·</text>
+<text x="207.2" y="92" fill="#39c3f5" textLength="8.4" lengthAdjust="spacingAndGlyphs" font-weight="bold">p</text>
+<text x="215.6" y="92" fill="#47b8f3" textLength="8.4" lengthAdjust="spacingAndGlyphs" font-weight="bold">v</text>
+<text x="224.0" y="92" fill="#55aef1" textLength="8.4" lengthAdjust="spacingAndGlyphs" font-weight="bold">e</text>
+<text x="232.4" y="92" fill="#62a3ef" textLength="8.4" lengthAdjust="spacingAndGlyphs" font-weight="bold">3</text>
+<text x="266.0" y="92" fill="#9979e6" textLength="8.4" lengthAdjust="spacingAndGlyphs" font-weight="bold">║</text>
+<text x="14.0" y="111" fill="#ff2bd6" textLength="8.4" lengthAdjust="spacingAndGlyphs" font-weight="bold">╚</text>
+<text x="22.4" y="111" fill="#f135d8" textLength="8.4" lengthAdjust="spacingAndGlyphs" font-weight="bold">═</text>
+<text x="30.8" y="111" fill="#e340da" textLength="8.4" lengthAdjust="spacingAndGlyphs" font-weight="bold">═</text>
+<text x="39.2" y="111" fill="#d64adc" textLength="8.4" lengthAdjust="spacingAndGlyphs" font-weight="bold">═</text>
+<text x="47.6" y="111" fill="#c855de" textLength="8.4" lengthAdjust="spacingAndGlyphs" font-weight="bold">═</text>
+<text x="56.0" y="111" fill="#bb5fe0" textLength="8.4" lengthAdjust="spacingAndGlyphs" font-weight="bold">═</text>
+<text x="64.4" y="111" fill="#ad6ae3" textLength="8.4" lengthAdjust="spacingAndGlyphs" font-weight="bold">═</text>
+<text x="72.8" y="111" fill="#9f74e5" textLength="8.4" lengthAdjust="spacingAndGlyphs" font-weight="bold">═</text>
+<text x="81.2" y="111" fill="#927fe7" textLength="8.4" lengthAdjust="spacingAndGlyphs" font-weight="bold">═</text>
+<text x="89.6" y="111" fill="#8489e9" textLength="8.4" lengthAdjust="spacingAndGlyphs" font-weight="bold">═</text>
+<text x="98.0" y="111" fill="#7794eb" textLength="8.4" lengthAdjust="spacingAndGlyphs" font-weight="bold">═</text>
+<text x="106.4" y="111" fill="#699eee" textLength="8.4" lengthAdjust="spacingAndGlyphs" font-weight="bold">═</text>
+<text x="114.8" y="111" fill="#5ba9f0" textLength="8.4" lengthAdjust="spacingAndGlyphs" font-weight="bold">═</text>
+<text x="123.2" y="111" fill="#4eb3f2" textLength="8.4" lengthAdjust="spacingAndGlyphs" font-weight="bold">═</text>
+<text x="131.6" y="111" fill="#40bef4" textLength="8.4" lengthAdjust="spacingAndGlyphs" font-weight="bold">═</text>
+<text x="140.0" y="111" fill="#32c8f6" textLength="8.4" lengthAdjust="spacingAndGlyphs" font-weight="bold">═</text>
+<text x="148.4" y="111" fill="#25d3f8" textLength="8.4" lengthAdjust="spacingAndGlyphs" font-weight="bold">═</text>
+<text x="156.8" y="111" fill="#17ddfb" textLength="8.4" lengthAdjust="spacingAndGlyphs" font-weight="bold">═</text>
+<text x="165.2" y="111" fill="#0ae8fd" textLength="8.4" lengthAdjust="spacingAndGlyphs" font-weight="bold">═</text>
+<text x="173.6" y="111" fill="#03edfe" textLength="8.4" lengthAdjust="spacingAndGlyphs" font-weight="bold">═</text>
+<text x="182.0" y="111" fill="#10e2fc" textLength="8.4" lengthAdjust="spacingAndGlyphs" font-weight="bold">═</text>
+<text x="190.4" y="111" fill="#1ed8fa" textLength="8.4" lengthAdjust="spacingAndGlyphs" font-weight="bold">═</text>
+<text x="198.8" y="111" fill="#2ccdf7" textLength="8.4" lengthAdjust="spacingAndGlyphs" font-weight="bold">═</text>
+<text x="207.2" y="111" fill="#39c3f5" textLength="8.4" lengthAdjust="spacingAndGlyphs" font-weight="bold">═</text>
+<text x="215.6" y="111" fill="#47b8f3" textLength="8.4" lengthAdjust="spacingAndGlyphs" font-weight="bold">═</text>
+<text x="224.0" y="111" fill="#55aef1" textLength="8.4" lengthAdjust="spacingAndGlyphs" font-weight="bold">═</text>
+<text x="232.4" y="111" fill="#62a3ef" textLength="8.4" lengthAdjust="spacingAndGlyphs" font-weight="bold">═</text>
+<text x="240.8" y="111" fill="#7099ec" textLength="8.4" lengthAdjust="spacingAndGlyphs" font-weight="bold">═</text>
+<text x="249.2" y="111" fill="#7d8eea" textLength="8.4" lengthAdjust="spacingAndGlyphs" font-weight="bold">═</text>
+<text x="257.6" y="111" fill="#8b84e8" textLength="8.4" lengthAdjust="spacingAndGlyphs" font-weight="bold">═</text>
+<text x="266.0" y="111" fill="#9979e6" textLength="8.4" lengthAdjust="spacingAndGlyphs" font-weight="bold">╝</text>
+<text x="14.0" y="130" fill="#fcee0a" textLength="16.8" lengthAdjust="spacingAndGlyphs">╭─</text>
+<text x="39.2" y="130" fill="#ff2bd6" textLength="25.2" lengthAdjust="spacingAndGlyphs" font-weight="bold">CAN</text>
+<text x="72.8" y="130" fill="#ff2bd6" textLength="33.6" lengthAdjust="spacingAndGlyphs" font-weight="bold">pve3</text>
+<text x="114.8" y="130" fill="#ff2bd6" textLength="16.8" lengthAdjust="spacingAndGlyphs" font-weight="bold">BE</text>
+<text x="140.0" y="130" fill="#ff2bd6" textLength="67.2" lengthAdjust="spacingAndGlyphs" font-weight="bold">REBOOTED</text>
+<text x="215.6" y="130" fill="#ff2bd6" textLength="33.6" lengthAdjust="spacingAndGlyphs" font-weight="bold">NOW?</text>
+<text x="257.6" y="130" fill="#fcee0a" textLength="596.4" lengthAdjust="spacingAndGlyphs">──────────────────────────────────────────────────────────────────────╮</text>
+<text x="14.0" y="149" fill="#fcee0a" textLength="8.4" lengthAdjust="spacingAndGlyphs">│</text>
+<text x="30.8" y="149" fill="#39ff14" textLength="8.4" lengthAdjust="spacingAndGlyphs" font-weight="bold">✔</text>
+<text x="47.6" y="149" fill="#c9d1d9" textLength="58.8" lengthAdjust="spacingAndGlyphs">cluster</text>
+<text x="114.8" y="149" fill="#c9d1d9" textLength="25.2" lengthAdjust="spacingAndGlyphs">has</text>
+<text x="148.4" y="149" fill="#c9d1d9" textLength="50.4" lengthAdjust="spacingAndGlyphs">quorum</text>
+<text x="845.6" y="149" fill="#fcee0a" textLength="8.4" lengthAdjust="spacingAndGlyphs">│</text>
+<text x="14.0" y="168" fill="#fcee0a" textLength="8.4" lengthAdjust="spacingAndGlyphs">│</text>
+<text x="30.8" y="168" fill="#39ff14" textLength="8.4" lengthAdjust="spacingAndGlyphs" font-weight="bold">✔</text>
+<text x="47.6" y="168" fill="#c9d1d9" textLength="33.6" lengthAdjust="spacingAndGlyphs">pve1</text>
+<text x="89.6" y="168" fill="#c9d1d9" textLength="16.8" lengthAdjust="spacingAndGlyphs">is</text>
+<text x="114.8" y="168" fill="#c9d1d9" textLength="50.4" lengthAdjust="spacingAndGlyphs">online</text>
+<text x="845.6" y="168" fill="#fcee0a" textLength="8.4" lengthAdjust="spacingAndGlyphs">│</text>
+<text x="14.0" y="187" fill="#fcee0a" textLength="8.4" lengthAdjust="spacingAndGlyphs">│</text>
+<text x="30.8" y="187" fill="#39ff14" textLength="8.4" lengthAdjust="spacingAndGlyphs" font-weight="bold">✔</text>
+<text x="47.6" y="187" fill="#c9d1d9" textLength="33.6" lengthAdjust="spacingAndGlyphs">pve2</text>
+<text x="89.6" y="187" fill="#c9d1d9" textLength="16.8" lengthAdjust="spacingAndGlyphs">is</text>
+<text x="114.8" y="187" fill="#c9d1d9" textLength="50.4" lengthAdjust="spacingAndGlyphs">online</text>
+<text x="845.6" y="187" fill="#fcee0a" textLength="8.4" lengthAdjust="spacingAndGlyphs">│</text>
+<text x="14.0" y="206" fill="#fcee0a" textLength="8.4" lengthAdjust="spacingAndGlyphs">│</text>
+<text x="30.8" y="206" fill="#39ff14" textLength="8.4" lengthAdjust="spacingAndGlyphs" font-weight="bold">✔</text>
+<text x="47.6" y="206" fill="#c9d1d9" textLength="25.2" lengthAdjust="spacingAndGlyphs">all</text>
+<text x="81.2" y="206" fill="#c9d1d9" textLength="25.2" lengthAdjust="spacingAndGlyphs">DNS</text>
+<text x="114.8" y="206" fill="#c9d1d9" textLength="75.6" lengthAdjust="spacingAndGlyphs">resolvers</text>
+<text x="198.8" y="206" fill="#c9d1d9" textLength="50.4" lengthAdjust="spacingAndGlyphs">answer</text>
+<text x="845.6" y="206" fill="#fcee0a" textLength="8.4" lengthAdjust="spacingAndGlyphs">│</text>
+<text x="14.0" y="225" fill="#fcee0a" textLength="8.4" lengthAdjust="spacingAndGlyphs">│</text>
+<text x="30.8" y="225" fill="#fcee0a" textLength="8.4" lengthAdjust="spacingAndGlyphs" font-weight="bold">⚠</text>
+<text x="47.6" y="225" fill="#c9d1d9" textLength="8.4" lengthAdjust="spacingAndGlyphs">5</text>
+<text x="64.4" y="225" fill="#c9d1d9" textLength="16.8" lengthAdjust="spacingAndGlyphs">HA</text>
+<text x="89.6" y="225" fill="#c9d1d9" textLength="67.2" lengthAdjust="spacingAndGlyphs">guest(s)</text>
+<text x="165.2" y="225" fill="#c9d1d9" textLength="42.0" lengthAdjust="spacingAndGlyphs">here:</text>
+<text x="215.6" y="225" fill="#c9d1d9" textLength="50.4" lengthAdjust="spacingAndGlyphs">db-01,</text>
+<text x="274.4" y="225" fill="#c9d1d9" textLength="75.6" lengthAdjust="spacingAndGlyphs">cache-01,</text>
+<text x="358.4" y="225" fill="#c9d1d9" textLength="67.2" lengthAdjust="spacingAndGlyphs">mail-01,</text>
+<text x="434.0" y="225" fill="#c9d1d9" textLength="75.6" lengthAdjust="spacingAndGlyphs">proxy-01,</text>
+<text x="518.0" y="225" fill="#c9d1d9" textLength="67.2" lengthAdjust="spacingAndGlyphs">files-01</text>
+<text x="593.6" y="225" fill="#c9d1d9" textLength="50.4" lengthAdjust="spacingAndGlyphs">(drain</text>
+<text x="652.4" y="225" fill="#c9d1d9" textLength="50.4" lengthAdjust="spacingAndGlyphs">first)</text>
+<text x="845.6" y="225" fill="#fcee0a" textLength="8.4" lengthAdjust="spacingAndGlyphs">│</text>
+<text x="14.0" y="244" fill="#fcee0a" textLength="8.4" lengthAdjust="spacingAndGlyphs">│</text>
+<text x="30.8" y="244" fill="#fcee0a" textLength="8.4" lengthAdjust="spacingAndGlyphs" font-weight="bold">⚠</text>
+<text x="47.6" y="244" fill="#c9d1d9" textLength="8.4" lengthAdjust="spacingAndGlyphs">3</text>
+<text x="64.4" y="244" fill="#c9d1d9" textLength="67.2" lengthAdjust="spacingAndGlyphs">guest(s)</text>
+<text x="140.0" y="244" fill="#c9d1d9" textLength="33.6" lengthAdjust="spacingAndGlyphs">will</text>
+<text x="182.0" y="244" fill="#c9d1d9" textLength="16.8" lengthAdjust="spacingAndGlyphs">go</text>
+<text x="207.2" y="244" fill="#c9d1d9" textLength="33.6" lengthAdjust="spacingAndGlyphs">down</text>
+<text x="249.2" y="244" fill="#c9d1d9" textLength="33.6" lengthAdjust="spacingAndGlyphs">with</text>
+<text x="291.2" y="244" fill="#c9d1d9" textLength="25.2" lengthAdjust="spacingAndGlyphs">the</text>
+<text x="324.8" y="244" fill="#c9d1d9" textLength="58.8" lengthAdjust="spacingAndGlyphs">reboot:</text>
+<text x="392.0" y="244" fill="#c9d1d9" textLength="58.8" lengthAdjust="spacingAndGlyphs">web-01,</text>
+<text x="459.2" y="244" fill="#c9d1d9" textLength="58.8" lengthAdjust="spacingAndGlyphs">dns-02,</text>
+<text x="526.4" y="244" fill="#c9d1d9" textLength="84.0" lengthAdjust="spacingAndGlyphs">desktop-01</text>
+<text x="845.6" y="244" fill="#fcee0a" textLength="8.4" lengthAdjust="spacingAndGlyphs">│</text>
+<text x="14.0" y="263" fill="#fcee0a" textLength="8.4" lengthAdjust="spacingAndGlyphs">│</text>
+<text x="845.6" y="263" fill="#fcee0a" textLength="8.4" lengthAdjust="spacingAndGlyphs">│</text>
+<text x="14.0" y="282" fill="#fcee0a" textLength="8.4" lengthAdjust="spacingAndGlyphs">│</text>
+<text x="39.2" y="282" fill="#fcee0a" textLength="42.0" lengthAdjust="spacingAndGlyphs" font-weight="bold">DRAIN</text>
+<text x="89.6" y="282" fill="#fcee0a" textLength="42.0" lengthAdjust="spacingAndGlyphs" font-weight="bold">FIRST</text>
+<text x="845.6" y="282" fill="#fcee0a" textLength="8.4" lengthAdjust="spacingAndGlyphs">│</text>
+<text x="14.0" y="301" fill="#fcee0a" textLength="840.0" lengthAdjust="spacingAndGlyphs">╰──────────────────────────────────────────────────────────────────────────────────────────────────╯</text>
+<text x="14.0" y="320" fill="#00f0ff" textLength="16.8" lengthAdjust="spacingAndGlyphs">╭─</text>
+<text x="39.2" y="320" fill="#ff2bd6" textLength="67.2" lengthAdjust="spacingAndGlyphs" font-weight="bold">COMMANDS</text>
+<text x="114.8" y="320" fill="#ff2bd6" textLength="33.6" lengthAdjust="spacingAndGlyphs" font-weight="bold">(not</text>
+<text x="156.8" y="320" fill="#ff2bd6" textLength="33.6" lengthAdjust="spacingAndGlyphs" font-weight="bold">run)</text>
+<text x="198.8" y="320" fill="#00f0ff" textLength="655.2" lengthAdjust="spacingAndGlyphs">─────────────────────────────────────────────────────────────────────────────╮</text>
+<text x="14.0" y="339" fill="#00f0ff" textLength="8.4" lengthAdjust="spacingAndGlyphs">│</text>
+<text x="30.8" y="339" fill="#00f0ff" textLength="25.2" lengthAdjust="spacingAndGlyphs">ssh</text>
+<text x="64.4" y="339" fill="#00f0ff" textLength="100.8" lengthAdjust="spacingAndGlyphs">192.168.1.11</text>
+<text x="173.6" y="339" fill="#00f0ff" textLength="92.4" lengthAdjust="spacingAndGlyphs">&#x27;ha-manager</text>
+<text x="274.4" y="339" fill="#00f0ff" textLength="92.4" lengthAdjust="spacingAndGlyphs">crm-command</text>
+<text x="375.2" y="339" fill="#00f0ff" textLength="134.4" lengthAdjust="spacingAndGlyphs">node-maintenance</text>
+<text x="518.0" y="339" fill="#00f0ff" textLength="50.4" lengthAdjust="spacingAndGlyphs">enable</text>
+<text x="576.8" y="339" fill="#00f0ff" textLength="42.0" lengthAdjust="spacingAndGlyphs">pve3&#x27;</text>
+<text x="845.6" y="339" fill="#00f0ff" textLength="8.4" lengthAdjust="spacingAndGlyphs">│</text>
+<text x="14.0" y="358" fill="#00f0ff" textLength="8.4" lengthAdjust="spacingAndGlyphs">│</text>
+<text x="30.8" y="358" fill="#00f0ff" textLength="25.2" lengthAdjust="spacingAndGlyphs">ssh</text>
+<text x="64.4" y="358" fill="#00f0ff" textLength="100.8" lengthAdjust="spacingAndGlyphs">192.168.1.13</text>
+<text x="173.6" y="358" fill="#00f0ff" textLength="50.4" lengthAdjust="spacingAndGlyphs">reboot</text>
+<text x="845.6" y="358" fill="#00f0ff" textLength="8.4" lengthAdjust="spacingAndGlyphs">│</text>
+<text x="14.0" y="377" fill="#00f0ff" textLength="8.4" lengthAdjust="spacingAndGlyphs">│</text>
+<text x="30.8" y="377" fill="#787896" textLength="8.4" lengthAdjust="spacingAndGlyphs">#</text>
+<text x="47.6" y="377" fill="#787896" textLength="92.4" lengthAdjust="spacingAndGlyphs">afterwards:</text>
+<text x="148.4" y="377" fill="#787896" textLength="25.2" lengthAdjust="spacingAndGlyphs">ssh</text>
+<text x="182.0" y="377" fill="#787896" textLength="100.8" lengthAdjust="spacingAndGlyphs">192.168.1.11</text>
+<text x="291.2" y="377" fill="#787896" textLength="92.4" lengthAdjust="spacingAndGlyphs">&#x27;ha-manager</text>
+<text x="392.0" y="377" fill="#787896" textLength="92.4" lengthAdjust="spacingAndGlyphs">crm-command</text>
+<text x="492.8" y="377" fill="#787896" textLength="134.4" lengthAdjust="spacingAndGlyphs">node-maintenance</text>
+<text x="635.6" y="377" fill="#787896" textLength="58.8" lengthAdjust="spacingAndGlyphs">disable</text>
+<text x="702.8" y="377" fill="#787896" textLength="42.0" lengthAdjust="spacingAndGlyphs">pve3&#x27;</text>
+<text x="845.6" y="377" fill="#00f0ff" textLength="8.4" lengthAdjust="spacingAndGlyphs">│</text>
+<text x="14.0" y="396" fill="#00f0ff" textLength="840.0" lengthAdjust="spacingAndGlyphs">╰──────────────────────────────────────────────────────────────────────────────────────────────────╯</text>
+<text x="30.8" y="415" fill="#787896" textLength="25.2" lengthAdjust="spacingAndGlyphs">any</text>
+<text x="64.4" y="415" fill="#787896" textLength="33.6" lengthAdjust="spacingAndGlyphs">key:</text>
+<text x="106.4" y="415" fill="#787896" textLength="33.6" lengthAdjust="spacingAndGlyphs">back</text>
+</g></svg>

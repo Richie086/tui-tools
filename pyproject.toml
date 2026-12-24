@@ -1,0 +1,19 @@
+[project]
+name = "tui-tools"
+version = "0.1.0"
+description = "Terminal tools for homelabs. First one: pvewatch, a read-only live view of a Proxmox VE cluster."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+dependencies = []
+
+[dependency-groups]
+dev = ["pytest>=8", "ruff>=0.6"]
+
+[tool.pytest.ini_options]
+pythonpath = ["tools"]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
