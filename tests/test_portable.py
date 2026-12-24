@@ -426,26 +426,30 @@ def test_an_oversized_or_deeply_nested_reply_is_skipped_not_crashed(monkeypatch)
 
 
 # ---------- Windows: never run a program from the current directory ----------
+def fake_program(folder, name):
+    """An executable file the way this OS names one (Windows finds programs by extension)."""
+    path = folder / (name + ".exe" if sys.platform == "win32" else name)
+    path.write_text("#!/bin/sh\n")
+    path.chmod(0o755)
+    return path
+
+
 def test_windows_lookup_skips_the_current_directory(monkeypatch, tmp_path):
     import os
     here, safe = tmp_path / "here", tmp_path / "safe"
     here.mkdir()
     safe.mkdir()
-    for d in (here, safe):
-        exe = d / "ping"
-        exe.write_text("#!/bin/sh\n")
-        exe.chmod(0o755)
+    fake_program(here, "ping")
+    wanted = fake_program(safe, "ping")
     monkeypatch.setattr(pvewatch, "WINDOWS", True)
     monkeypatch.chdir(here)
     monkeypatch.setenv("PATH", os.pathsep.join(["", ".", str(here), str(safe)]))
-    assert pvewatch.exe("ping") == str(safe / "ping")
+    assert os.path.normcase(pvewatch.exe("ping")) == os.path.normcase(str(wanted))
 
 
 def test_windows_lookup_fails_closed_instead_of_using_the_current_directory(monkeypatch, tmp_path):
     import os
-    exe = tmp_path / "ssh"
-    exe.write_text("#!/bin/sh\n")
-    exe.chmod(0o755)
+    fake_program(tmp_path, "ssh")
     monkeypatch.setattr(pvewatch, "WINDOWS", True)
     monkeypatch.chdir(tmp_path)
     monkeypatch.setenv("PATH", os.pathsep.join(["", ".", str(tmp_path)]))

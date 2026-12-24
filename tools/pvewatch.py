@@ -342,10 +342,16 @@ def exe(name: str) -> str:
     here = os.path.normcase(os.path.abspath(os.getcwd()))
     keep = [d for d in os.environ.get("PATH", "").split(os.pathsep)
             if d and os.path.normcase(os.path.abspath(d)) != here]
-    found = shutil.which(name, path=os.pathsep.join(keep))
-    if found is None:
-        raise FileNotFoundError(name)
-    return found
+    # Walk the folders ourselves: shutil.which() puts the current directory back in front on Windows.
+    exts = [e for e in os.environ.get("PATHEXT", ".COM;.EXE;.BAT;.CMD").split(";") if e]
+    if sys.platform != "win32":
+        exts = [""] + exts  # only so the tests can run this lookup on Linux and macOS
+    for folder in keep:
+        for ext in exts:
+            cand = os.path.join(folder, name + ext)
+            if os.path.isfile(cand) and os.access(cand, os.X_OK):
+                return cand
+    raise FileNotFoundError(name)
 
 
 def ping_cmd(ip) -> list[str]:
@@ -1340,7 +1346,7 @@ def check_tools(need_ssh: bool) -> None:
     for tool in ("ping",) + (("ssh",) if need_ssh else ()):
         try:
             exe(tool)
-            found = shutil.which(tool) is not None
+            found = WINDOWS or shutil.which(tool) is not None
         except FileNotFoundError:
             found = False
         if not found:
